@@ -1,10 +1,36 @@
 {
   "compilerOptions": {
     "composite": true,
+    "target": "ESNext",
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "Bundler",
     "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@app/*": ["src/app/*"],
+      "@domains/*": ["src/domains/*"],
+      "@features/*": ["src/features/*"],
+      "@shared/*": ["src/shared/*"],
+      "@ui": ["src/ui/index.ts"],
+      "@ui/*": ["src/ui/*"]
+    },
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "types": ["node"]
   },
-  "include": ["vite.config.ts", "package.json"]
+  "include": [
+    "electron/**/*.ts",
+    "src/domains/chroma/**/*.ts",
+    "src/domains/export/**/*.ts",
+    "src/domains/playlist/**/*.ts",
+    "src/domains/rundown/**/*.ts",
+    "src/domains/scene/**/*.ts",
+    "src/app/store/**/*.ts",
+    "src/shared/**/*.ts",
+    "src/types/**/*.d.ts",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "package.json"
+  ]
 }

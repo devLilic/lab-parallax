@@ -5,6 +5,8 @@ import react from '@vitejs/plugin-react'
 import electron from 'vite-plugin-electron/simple'
 import pkg from './package.json'
 
+const srcPath = path.resolve(__dirname, 'src')
+
 // https://vitejs.dev/config/
 export default defineConfig(({ command }) => {
   rmSync('dist-electron', { recursive: true, force: true })
@@ -16,7 +18,12 @@ export default defineConfig(({ command }) => {
   return {
     resolve: {
       alias: {
-        '@': path.join(__dirname, 'src')
+        '@': srcPath,
+        '@app': path.join(srcPath, 'app'),
+        '@domains': path.join(srcPath, 'domains'),
+        '@features': path.join(srcPath, 'features'),
+        '@shared': path.join(srcPath, 'shared'),
+        '@ui': path.join(srcPath, 'ui')
       },
     },
     plugins: [

@@ -1,0 +1,8 @@
+export const STORY_SECTION_SUFFIXES = ['INTRO', 'BETA', 'OFF', 'LIVE', 'SNC'];
+export const UTILITY_SECTION_PREFIXES = {
+    GENERIC: 'GENERIC',
+    HEADLINES: 'HEADLINES',
+    METEO: 'METEO',
+    PA: 'PA',
+    TEASE: 'TEASE',
+};
